@@ -1,3 +1,4 @@
+from core.mixins import OwnerOrEditorRequiredMixin, AuthorRequiredMixin
 from django.db import models
 from django.http import HttpResponse
 from django.shortcuts import redirect
@@ -43,15 +44,15 @@ class PersonDetailView(DetailView):
     slug_url_kwarg = 'slug'
 
 
-class PersonCreateView(BasePersonView ,CreateView):
+class PersonCreateView(AuthorRequiredMixin, BasePersonView ,CreateView):
     ...
 
 
-class PersonUpdateView(BasePersonView ,UpdateView):
+class PersonUpdateView(OwnerOrEditorRequiredMixin, BasePersonView ,UpdateView):
     ...
 
 
-class PersonDeleteView(DeleteView):
+class PersonDeleteView(OwnerOrEditorRequiredMixin, DeleteView):
     model = Person
     template_name = 'encyclopedia/person/person-delete.html'
     success_url = reverse_lazy('encyclopedia:people')
@@ -70,28 +71,30 @@ class EraDetailView(DetailView):
     pk_url_kwarg = 'pk'
 
 
-class EraCreateView(BaseEraView, CreateView):
+class EraCreateView(AuthorRequiredMixin, BaseEraView, CreateView):
     ...
 
 
-class EraUpdateView(BaseEraView, UpdateView):
+class EraUpdateView(OwnerOrEditorRequiredMixin, BaseEraView, UpdateView):
     ...
 
 
-class EraDeleteView(DeleteView):
+class EraDeleteView(OwnerOrEditorRequiredMixin, DeleteView):
     model = Era
     template_name = 'encyclopedia/era/era-delete.html'
     success_url = reverse_lazy('encyclopedia:eras')
 
 
-class QuoteCreateView(CreateView):
+class QuoteCreateView(AuthorRequiredMixin, CreateView):
     model = Quote
     form_class = QuoteForm
     template_name = 'encyclopedia/quote/quote-form.html'
 
-    def form_valid(self, form) -> HttpResponse:
-        self.object = form.save()
-        return redirect('encyclopedia:detail', slug=self.object.person.slug)
+    def get_success_url(self) -> str:
+        return reverse(
+            'encyclopedia:detail',
+            kwargs={'slug': self.object.person.slug}
+        )
 
 
 class QuoteListView(ListView):
@@ -110,7 +113,7 @@ class QuoteDetailView(DetailView):
     context_object_name = 'quote'
 
 
-class QuoteUpdateView(UpdateView):
+class QuoteUpdateView(OwnerOrEditorRequiredMixin, UpdateView):
     model = Quote
     form_class = QuoteForm
     template_name = 'encyclopedia/quote/quote-form.html'
@@ -124,14 +127,14 @@ class QuoteUpdateView(UpdateView):
         )
 
 
-class QuoteDeleteView(DeleteView):
+class QuoteDeleteView(OwnerOrEditorRequiredMixin, DeleteView):
     model = Quote
     template_name = 'encyclopedia/quote/quote-delete.html'
     success_url = reverse_lazy('encyclopedia:quotes')
 
 
 
-class InfluenceCreateView(CreateView):
+class InfluenceCreateView(AuthorRequiredMixin, CreateView):
     model = Influence
     form_class = InfluenceForm
     template_name = 'encyclopedia/influence/influence-form.html'
@@ -154,7 +157,7 @@ class InfluenceDetailView(DetailView):
     context_object_name = 'influence'
 
 
-class InfluenceUpdateView(UpdateView):
+class InfluenceUpdateView(OwnerOrEditorRequiredMixin, UpdateView):
     model = Influence
     form_class = InfluenceForm
     template_name = 'encyclopedia/influence/influence-form.html'
@@ -168,7 +171,7 @@ class InfluenceUpdateView(UpdateView):
         )
 
 
-class InfluenceDeleteView(DeleteView):
+class InfluenceDeleteView(OwnerOrEditorRequiredMixin, DeleteView):
     model = Influence
     template_name = 'encyclopedia/influence/influence-delete.html'
     success_url = reverse_lazy('encyclopedia:influences')

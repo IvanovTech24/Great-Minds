@@ -1,10 +1,9 @@
 from django.db import models
-from django.utils.text import slugify
 from encyclopedia.models import Person
-from core.models import SluggedModelMixin
+from core.models import SluggedModelMixin, AuthoredModelMixin
 
 
-class Category(SluggedModelMixin ,models.Model):
+class Category(SluggedModelMixin, AuthoredModelMixin, models.Model):
     slug_source_field = 'name'
 
     name = models.CharField(
@@ -33,7 +32,7 @@ class Category(SluggedModelMixin ,models.Model):
         verbose_name_plural = 'Categories'
 
 
-class Work(SluggedModelMixin ,models.Model):
+class Work(SluggedModelMixin, AuthoredModelMixin, models.Model):
     slug_source_field = 'title'
 
     title = models.CharField(

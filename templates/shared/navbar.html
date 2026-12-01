@@ -25,6 +25,9 @@
                 <a href="{% url 'encyclopedia:influences' %}" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
                     Influences
                 </a>
+                <a href="{% url 'accounts:dashboard' %}" class="text-gray-300 hover:text-amber-500 px-3 py-2 text-sm font-medium">
+                    Dashboard
+                </a>
             </div>
             <div class="flex items-center space-x-2">
                 {% if user.is_authenticated %}

@@ -1,9 +1,9 @@
 from django.db import models
 from django.utils.text import slugify
-from core.models import SluggedModelMixin
+from core.models import SluggedModelMixin, AuthoredModelMixin
 
 
-class Era(models.Model):
+class Era(AuthoredModelMixin, models.Model):
     name = models.CharField(
         max_length=100,
         verbose_name='Era Name',
@@ -36,7 +36,7 @@ class Era(models.Model):
         verbose_name_plural = 'Eras'
 
 
-class Person(SluggedModelMixin ,models.Model):
+class Person(SluggedModelMixin, AuthoredModelMixin, models.Model):
     slug_source_field = None
 
     first_name = models.CharField(
@@ -118,7 +118,7 @@ class Person(SluggedModelMixin ,models.Model):
         verbose_name_plural = 'People'
 
 
-class Quote(models.Model):
+class Quote(AuthoredModelMixin, models.Model):
     text = models.TextField(
         verbose_name='Quote Text',
     )
@@ -146,7 +146,7 @@ class Quote(models.Model):
         verbose_name_plural = 'Quotes'
 
 
-class Influence(models.Model):
+class Influence(AuthoredModelMixin, models.Model):
     influencer = models.ForeignKey(
         to=Person,
         on_delete=models.CASCADE,

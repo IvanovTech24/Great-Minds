@@ -1,8 +1,8 @@
+from core.mixins import OwnerOrEditorRequiredMixin, AuthorRequiredMixin
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from gallery.models import Work, Category
 from gallery.mixins import BaseWorkView, BaseCategoryView
-from gallery.forms import CategoryForm
 
 class WorkListView(ListView):
     model = Work
@@ -41,13 +41,13 @@ class WorkDetailView(DetailView):
     slug_url_kwarg = 'slug'
 
 
-class WorkCreateView(BaseWorkView ,CreateView):
+class WorkCreateView(AuthorRequiredMixin, BaseWorkView ,CreateView):
     ...
 
-class WorkUpdateView(BaseWorkView ,UpdateView):
+class WorkUpdateView(OwnerOrEditorRequiredMixin, BaseWorkView ,UpdateView):
     ...
 
-class WorkDeleteView(DeleteView):
+class WorkDeleteView(OwnerOrEditorRequiredMixin, DeleteView):
     model = Work
     template_name = 'gallery/work/work-delete.html'
     success_url = reverse_lazy('gallery:works')
@@ -59,15 +59,15 @@ class CategoryListView(ListView):
     context_object_name = 'categories'
 
 
-class CategoryCreateView(BaseCategoryView, CreateView):
+class CategoryCreateView(AuthorRequiredMixin, BaseCategoryView, CreateView):
     ...
 
 
-class CategoryUpdateView(BaseCategoryView, UpdateView):
+class CategoryUpdateView(OwnerOrEditorRequiredMixin, BaseCategoryView, UpdateView):
     ...
 
 
-class CategoryDeleteView(DeleteView):
+class CategoryDeleteView(OwnerOrEditorRequiredMixin, DeleteView):
     model = Category
     template_name = 'gallery/category/category-delete.html'
     success_url = reverse_lazy('gallery:categories')

@@ -1,0 +1,113 @@
+{% extends 'shared/base.html' %}
+{% block title %}Dashboard - Great Minds{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto mt-10">
+    <h1 class="text-3xl font-bold text-amber-500 mb-8">My Dashboard</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- My People -->
+        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
+            <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My People</h2>
+            <ul class="space-y-3">
+                {% for person in my_people %}
+                    <li class="flex flex-col">
+                        <div class="flex justify-between items-center">
+                            <a href="{% url 'encyclopedia:detail' person.slug %}" class="text-amber-400 hover:underline font-semibold">{{ person }}</a>
+                            <div class="flex space-x-2">
+                                <a href="{% url 'encyclopedia:edit' person.slug %}" class="text-xs text-blue-400 hover:text-blue-300">Edit</a>
+                                <a href="{% url 'encyclopedia:delete' person.slug %}" class="text-xs text-red-400 hover:text-red-300">Delete</a>
+                            </div>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic text-sm">No people added yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- My Works -->
+        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
+            <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Works</h2>
+            <ul class="space-y-3">
+                {% for work in my_works %}
+                    <li class="flex flex-col">
+                        <div class="flex justify-between items-center">
+                            <a href="{% url 'gallery:detail' work.slug %}" class="text-amber-400 hover:underline font-semibold">{{ work }}</a>
+                            <div class="flex space-x-2">
+                                <a href="{% url 'gallery:edit' work.slug %}" class="text-xs text-blue-400 hover:text-blue-300">Edit</a>
+                                <a href="{% url 'gallery:delete' work.slug %}" class="text-xs text-red-400 hover:text-red-300">Delete</a>
+                            </div>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic text-sm">No works added yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- My Quotes -->
+        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
+            <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Quotes</h2>
+            <ul class="space-y-3">
+                {% for quote in my_quotes %}
+                    <li class="flex flex-col">
+                        <div class="flex justify-between items-center">
+                            <!-- Тук ползваме pk, защото Quote няма slug -->
+                            <a href="{% url 'encyclopedia:quote_detail' quote.pk %}" class="text-amber-400 hover:underline font-semibold truncate w-3/4">"{{ quote.text|truncatechars:30 }}"</a>
+                            <div class="flex space-x-2">
+                                <a href="{% url 'encyclopedia:quote_edit' quote.pk %}" class="text-xs text-blue-400 hover:text-blue-300">Edit</a>
+                                <a href="{% url 'encyclopedia:quote_delete' quote.pk %}" class="text-xs text-red-400 hover:text-red-300">Delete</a>
+                            </div>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic text-sm">No quotes added yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- My Influences -->
+        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
+            <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Influences</h2>
+            <ul class="space-y-3">
+                {% for influence in my_influences %}
+                    <li class="flex flex-col">
+                        <div class="flex justify-between items-center">
+                            <a href="{% url 'encyclopedia:influence_detail' influence.pk %}" class="text-amber-400 hover:underline font-semibold truncate w-3/4">{{ influence.influencer }} -> {{ influence.influenced }}</a>
+                            <div class="flex space-x-2">
+                                <a href="{% url 'encyclopedia:influence_edit' influence.pk %}" class="text-xs text-blue-400 hover:text-blue-300">Edit</a>
+                                <a href="{% url 'encyclopedia:influence_delete' influence.pk %}" class="text-xs text-red-400 hover:text-red-300">Delete</a>
+                            </div>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic text-sm">No influences added yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- My Categories -->
+        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
+            <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Categories</h2>
+            <ul class="space-y-3">
+                {% for category in my_categories %}
+                    <li class="flex flex-col">
+                        <div class="flex justify-between items-center">
+                            <!-- Ако Category има slug, използвай него. Ако не - pk -->
+                            <a href="{% url 'gallery:category_detail' category.pk %}" class="text-amber-400 hover:underline font-semibold">{{ category.name }}</a>
+                            <div class="flex space-x-2">
+                                <a href="{% url 'gallery:category_edit' category.pk %}" class="text-xs text-blue-400 hover:text-blue-300">Edit</a>
+                                <a href="{% url 'gallery:category_delete' category.pk %}" class="text-xs text-red-400 hover:text-red-300">Delete</a>
+                            </div>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic text-sm">No categories added yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

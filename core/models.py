@@ -1,6 +1,7 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils.text import slugify
+from django.conf import settings
 
 
 class SluggedModelMixin(models.Model):
@@ -34,4 +35,21 @@ class SluggedModelMixin(models.Model):
     def save(self, *args, **kwargs):
         self.full_clean()
         super().save(*args, **kwargs)
-    
+
+
+class AuthoredModelMixin(models.Model):
+    created_by = models.ForeignKey(
+        to=settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name='Created By',
+        editable=False,
+    )
+    updated_at = models.DateTimeField(
+        auto_now=True,
+        verbose_name='Last Update'
+    )
+
+    class Meta:
+        abstract = True

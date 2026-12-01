@@ -11,5 +11,6 @@ urlpatterns = [
         path('', views.ProfileDetailView.as_view(), name='profile'),
         path('edit/', views.ProfileEditView.as_view(), name='profile_edit'),
         path('delete/', views.ProfileDeleteView.as_view(), name='profile_delete')
-    ]))
+    ])),
+    path('dashboard/', views.DashboardView.as_view(), name='dashboard')
 ]

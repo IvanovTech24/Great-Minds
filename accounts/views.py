@@ -2,9 +2,11 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, UpdateView, DetailView, DeleteView
+from django.views.generic import CreateView, UpdateView, DetailView, DeleteView, TemplateView
 from accounts.forms import RegisterForm, LoginForm, ProfileEditForm
 from accounts.models import Profile
+from encyclopedia.models import Person, Quote, Influence
+from gallery.models import Work, Category
 
 
 UserModel = get_user_model()
@@ -52,3 +54,18 @@ class ProfileDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_object(self, queryset=None):
         return self.request.user.profile
+
+
+class DashboardView(LoginRequiredMixin, TemplateView):
+    template_name = 'accounts/dashboard/dashboard.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['my_people'] = Person.objects.filter(created_by=self.request.user)
+        context['my_quotes'] = Quote.objects.filter(created_by=self.request.user)
+        context['my_influences'] = Influence.objects.filter(created_by=self.request.user)
+        context['my_works'] = Work.objects.filter(created_by=self.request.user)
+        context['my_categories'] = Category.objects.filter(created_by=self.request.user)
+
+        return context
