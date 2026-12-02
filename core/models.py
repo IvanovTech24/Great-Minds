@@ -46,6 +46,10 @@ class AuthoredModelMixin(models.Model):
         verbose_name='Created By',
         editable=False,
     )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Created At'
+    )
     updated_at = models.DateTimeField(
         auto_now=True,
         verbose_name='Last Update'
