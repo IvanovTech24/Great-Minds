@@ -33,7 +33,8 @@ class SluggedModelMixin(models.Model):
             )
         
     def save(self, *args, **kwargs):
-        self.full_clean()
+        if not self.slug:
+            self.slug = self._build_slug()
         super().save(*args, **kwargs)
 
 
