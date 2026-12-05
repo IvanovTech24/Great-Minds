@@ -14,7 +14,7 @@ class PersonSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Person
-        fields = ['id', 'first_name', 'last_name', 'nationality', 'slug', 'short_bio', 'quotes']
+        fields = ['id', 'first_name', 'last_name', 'birth_year', 'nationality', 'slug', 'short_bio', 'quotes']
 
 
 class EraSerializer(serializers.ModelSerializer):
