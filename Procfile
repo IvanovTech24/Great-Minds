@@ -1,0 +1,1 @@
+web: gunicorn great_minds.wsgi --log-file -
