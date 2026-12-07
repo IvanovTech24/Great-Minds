@@ -18,6 +18,9 @@ class CustomUser(AbstractUser):
 
     objects = CustomUserManager()
 
+    def is_favorite(self, person):
+        return self.favorites.filter(person=person).exists()
+
     def __str__(self) -> str:
         return self.username
 
@@ -57,10 +60,12 @@ class Favorite(models.Model):
     user = models.ForeignKey(
         to=CustomUser,
         on_delete=models.CASCADE,
+        related_name='favorites',
     )
     person = models.ForeignKey(
         to=Person,
         on_delete=models.CASCADE,
+        related_name='favorited_by',
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
