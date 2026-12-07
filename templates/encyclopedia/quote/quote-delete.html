@@ -1,1 +1,29 @@
 {% extends 'shared/base.html' %}
+
+{% block title %}Delete Quote - Great Minds{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-gray-800 p-8 rounded-lg shadow-xl border border-red-700 mt-10">
+    <h1 class="text-2xl font-bold text-red-500 mb-4">
+        Are you sure?
+    </h1>
+    <p class="text-gray-300 mb-6">
+        Do you really want to delete this quote?
+    </p>
+    <div class="bg-gray-900 p-4 rounded-lg border border-gray-700 mb-6 italic text-gray-400">
+        "{{ quote.text|truncatechars:100 }}"
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="flex justify-end space-x-4">
+            <a href="{% url 'encyclopedia:quote_detail' quote.pk %}" class="text-gray-400 hover:text-white px-4 py-2 rounded-md transition">
+                Cancel
+            </a>
+            <button type="submit" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-6 rounded-md transition">
+                Yes, Delete
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

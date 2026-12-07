@@ -1,0 +1,29 @@
+{% extends 'shared/base.html' %}
+{% load custom_filters %}
+
+{% block title %}My Favorites - Great Minds{% endblock %}
+
+{% block content %}
+    <div class="max-w-6xl mx-auto mt-10">
+        <h1 class="text-3xl font-bold text-amber-500 mb-8">
+            My Favorite Figures
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for favorite in favorites %}
+                <a href="{% url 'encyclopedia:detail' favorite.person.slug %}" class="block group h-full">
+                    {% person_card favorite.person %}
+                </a>
+            {% empty %}
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-10 bg-gray-800 rounded-lg border border-gray-700">
+                    <p class="text-gray-400 text-lg">
+                        You haven't added an favorites yet.
+                    </p>
+                    <a href="{% url 'encyclopedia:people' %}" class="text-amber-500 hover:underline mt-2 inline-block">
+                        Browse People
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Logged Out - Great Minds{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-gray-800 p-8 rounded-lg shadow-xl border border-gray-700 mt-20 text-center">
+    <h2 class="text-3xl font-bold text-amber-500 mb-4">You have been logged out</h2>
+    <p class="text-gray-400 mb-8">Thank you for visiting Great Minds. We hope to see you again soon!</p>
+    <a href="{% url 'core:home' %}" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-2 px-6 rounded-md transition shadow-lg">
+        Return to Home
+    </a>
+</div>
+{% endblock %}

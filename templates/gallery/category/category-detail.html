@@ -1,1 +1,49 @@
 {% extends 'shared/base.html' %}
+{% block title %}{{ category.name }} - Great Minds{% endblock %}
+{% block content %}
+<div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden border border-gray-700">
+    <div class="p-8">
+        <div class="flex justify-between items-start mb-4">
+            <h1 class="text-4xl font-bold text-amber-500">
+                {{ category.name }}
+            </h1>
+            <div class="flex space-x-2">
+                <a href="{% url 'gallery:category_edit' category.pk %}" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition shadow-md">
+                    Edit
+                </a>
+                <a href="{% url 'gallery:category_delete' category.pk %}" class="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold py-2 px-4 rounded transition shadow-md">
+                    Delete
+                </a>
+            </div>
+        </div>
+        <p class="text-gray-300 leading-relaxed mb-8">
+            {{ category.description }}
+        </p>
+
+        <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">
+            Works in this Category
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for work in category.works.all %}
+                <a href="{% url 'gallery:detail' work.slug %}" class="block bg-gray-900 p-4 rounded-lg border border-gray-700 hover:border-amber-500 transition group">
+                    <h4 class="text-lg font-bold text-white group-hover:text-amber-500">
+                        {{ work.title }}
+                    </h4>
+                    <p class="text-sm text-gray-400">
+                        By {{ work.person }}
+                    </p>
+                </a>
+            {% empty %}
+                <p class="text-gray-500 italic">
+                    No works in this category yet.
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<div class="mt-8">
+    <a href="{% url 'gallery:categories' %}" class="text-amber-500 hover:text-amber-400 font-semibold flex items-center">
+        &larr; Back to all categories
+    </a>
+</div>
+{% endblock %}

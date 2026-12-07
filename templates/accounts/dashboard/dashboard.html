@@ -4,9 +4,42 @@
 <div class="max-w-6xl mx-auto mt-10">
     <h1 class="text-3xl font-bold text-amber-500 mb-8">My Dashboard</h1>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
+        <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 text-center shadow-lg">
+            <span class="block text-2xl font-bold text-amber-500">{{ stats.total_people }}</span>
+            <span class="text-xs text-gray-400 uppercase tracking-wide">People</span>
+        </div>
+        <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 text-center shadow-lg">
+            <span class="block text-2xl font-bold text-amber-500">{{ stats.total_quotes }}</span>
+            <span class="text-xs text-gray-400 uppercase tracking-wide">Quotes</span>
+        </div>
+        <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 text-center shadow-lg">
+            <span class="block text-2xl font-bold text-amber-500">{{ stats.total_influences }}</span>
+            <span class="text-xs text-gray-400 uppercase tracking-wide">Influences</span>
+        </div>
+        <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 text-center shadow-lg">
+            <span class="block text-2xl font-bold text-amber-500">{{ stats.total_works }}</span>
+            <span class="text-xs text-gray-400 uppercase tracking-wide">Works</span>
+        </div>
+        <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 text-center shadow-lg">
+            <span class="block text-2xl font-bold text-amber-500">{{ stats.total_categories }}</span>
+            <span class="text-xs text-gray-400 uppercase tracking-wide">Categories</span>
+        </div>
+        <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 text-center shadow-lg">
+            <span class="block text-2xl font-bold text-amber-500">{{ stats.total_favorites }}</span>
+            <span class="text-xs text-gray-400 uppercase tracking-wide">Favorites</span>
+        </div>
+    </div>
 
-        <!-- My People -->
+    <form method="get" class="mb-8 flex flex-col md:flex-row items-center bg-gray-800 p-4 rounded-lg border border-gray-700">
+        <input type="text" name="search" placeholder="Search your objects..." value="{{ request.GET.search|default:'' }}"
+               class="flex-grow w-full p-2 bg-gray-700 border border-gray-600 rounded text-white focus:outline-none focus:border-amber-500 mb-4 md:mb-0 md:mr-4">
+        <button type="submit" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-2 px-6 rounded transition shadow-lg w-full md:w-auto">
+            Search
+        </button>
+    </form>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
             <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My People</h2>
             <ul class="space-y-3">
@@ -26,7 +59,6 @@
             </ul>
         </div>
 
-        <!-- My Works -->
         <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
             <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Works</h2>
             <ul class="space-y-3">
@@ -46,14 +78,12 @@
             </ul>
         </div>
 
-        <!-- My Quotes -->
         <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
             <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Quotes</h2>
             <ul class="space-y-3">
                 {% for quote in my_quotes %}
                     <li class="flex flex-col">
                         <div class="flex justify-between items-center">
-                            <!-- Тук ползваме pk, защото Quote няма slug -->
                             <a href="{% url 'encyclopedia:quote_detail' quote.pk %}" class="text-amber-400 hover:underline font-semibold truncate w-3/4">"{{ quote.text|truncatechars:30 }}"</a>
                             <div class="flex space-x-2">
                                 <a href="{% url 'encyclopedia:quote_edit' quote.pk %}" class="text-xs text-blue-400 hover:text-blue-300">Edit</a>
@@ -67,7 +97,6 @@
             </ul>
         </div>
 
-        <!-- My Influences -->
         <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
             <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Influences</h2>
             <ul class="space-y-3">
@@ -87,14 +116,12 @@
             </ul>
         </div>
 
-        <!-- My Categories -->
         <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg">
             <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">My Categories</h2>
             <ul class="space-y-3">
                 {% for category in my_categories %}
                     <li class="flex flex-col">
                         <div class="flex justify-between items-center">
-                            <!-- Ако Category има slug, използвай него. Ако не - pk -->
                             <a href="{% url 'gallery:category_detail' category.pk %}" class="text-amber-400 hover:underline font-semibold">{{ category.name }}</a>
                             <div class="flex space-x-2">
                                 <a href="{% url 'gallery:category_edit' category.pk %}" class="text-xs text-blue-400 hover:text-blue-300">Edit</a>
@@ -107,7 +134,6 @@
                 {% endfor %}
             </ul>
         </div>
-
     </div>
 </div>
 {% endblock %}

@@ -1,1 +1,44 @@
 {% extends 'shared/base.html' %}
+
+{% block title %}Quote by {{ quote.person.first_name }} - Great Minds{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden border border-gray-700 p-8 relative">
+        <div class="absolute top-4 left-6 text-8xl text-amber-500 opacity-20 font-serif">"</div>
+
+        <div class="relative z-10 text-center py-8">
+            <p class="text-2xl md:text-3xl text-gray-200 italic leading-relaxed mb-8">
+                {{ quote.text }}
+            </p>
+            <div class="w-16 h-1 bg-amber-500 mx-auto mb-6"></div>
+
+            <h3 class="text-xl font-bold text-amber-500">
+                <a href="{% url 'encyclopedia:detail' quote.person.slug %}" class="hover:underline">
+                    {{ quote.person.first_name }} {{ quote.person.last_name }}
+                </a>
+            </h3>
+            {% if quote.source %}
+                <p class="text-gray-400 mt-2 text-sm">
+                    Source: {{ quote.source }}
+                </p>
+            {% endif %}
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-gray-700 flex justify-center space-x-4">
+            <a href="{% url 'encyclopedia:quote_edit' quote.pk %}" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-6 rounded transition shadow-md">
+                Edit Quote
+            </a>
+            <a href="{% url 'encyclopedia:quote_delete' quote.pk %}" class="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold py-2 px-6 rounded transition shadow-md">
+                Delete Quote
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center">
+        <a href="{% url 'encyclopedia:quotes' %}" class="text-amber-500 hover:text-amber-400 font-semibold">
+            &larr; Back to all quotes
+        </a>
+    </div>
+</div>
+{% endblock %}
