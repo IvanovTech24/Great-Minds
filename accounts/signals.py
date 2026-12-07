@@ -12,7 +12,7 @@ UserModel = get_user_model()
 def create_user_profile(sender, instance, created, **kwargs):
     if created:
         Profile.objects.create(user=instance)
-        send_welcome_email.delay(instance.email, instance.username)
+        # send_welcome_email.delay(instance.email, instance.username)
 
 
 @receiver(post_save, sender=UserModel)
